@@ -11,13 +11,14 @@ describe("Navbar", () => {
         expect(homeLogo).toBeInTheDocument();
     });
 
-    it("renders the four sitemap links, and nothing for removed pages", () => {
+    it("renders the five sitemap links, and nothing for removed pages", () => {
         renderWithRouter(<Navbar />);
         expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");
         expect(screen.getByRole("link", { name: "Learn" })).toHaveAttribute("href", "/learn");
         expect(screen.getByRole("link", { name: "Community" })).toHaveAttribute("href", "/community");
+        expect(screen.getByRole("link", { name: "Team" })).toHaveAttribute("href", "/team");
         expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
-        for (const removed of ["About", "Learning Paths", "Resources", "News", "Team"]) {
+        for (const removed of ["About", "Learning Paths", "Resources", "News"]) {
             expect(screen.queryByRole("link", { name: removed })).not.toBeInTheDocument();
         }
     });
@@ -39,7 +40,7 @@ describe("Navbar", () => {
         renderWithRouter(<Navbar />);
         const toggle = screen.getByRole("button", { name: /navigation/ });
         fireEvent.click(toggle);
-        // Desktop + mobile menu both render the four links
+        // Desktop + mobile menu both render the five links
         expect(screen.getAllByRole("link", { name: "Community" })).toHaveLength(2);
     });
 

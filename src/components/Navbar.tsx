@@ -5,11 +5,12 @@ import { EXTERNAL_LINKS } from '@/config/externalLinks';
 import { setSoundEnabled, useSoundEnabled } from '@/lib/sound';
 import clubLogo from '@/images/aws-student-builder-group-logo.png';
 
-// Mirrors the sitemap: four destinations plus the Meetup CTA.
+// Mirrors the sitemap: five destinations plus the Meetup CTA.
 const navLinks = [
   { label: 'Events', to: '/events' },
   { label: 'Learn', to: '/learn' },
   { label: 'Community', to: '/community' },
+  { label: 'Team', to: '/team' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -61,7 +62,7 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop — lg breakpoint keeps the logo, 4 links and CTA on one line */}
+        {/* Desktop — lg breakpoint keeps the logo, 5 links and CTA on one line */}
         <div className="hidden lg:flex items-center gap-6">
           <SoundToggle />
           {navLinks.map((link) => (
