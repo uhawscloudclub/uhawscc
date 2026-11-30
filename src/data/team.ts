@@ -66,7 +66,7 @@ export const OFFICERS: readonly Officer[] = [
     favoriteService: 'RDS and NAT Gateways',
   },
   {
-    name: 'Kdi Dornelly', role: 'Treasurer', image: kdiHeadshot,
+    name: 'Kdi Dornelly', role: 'Treasurer', image: kdiHeadshot, linkedinUrl: 'https://www.linkedin.com/in/kdi-dornelly/',
     does: 'Manages the club’s finances, keeping the budget and spending on track.',
     offTheClock: 'Trying new things, traveling, and most of all, the beach.',
     favoriteService: 'Bedrock',

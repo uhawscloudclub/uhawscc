@@ -52,11 +52,11 @@ describe("Team page", () => {
         }
     });
 
-    it("lists Kdi Dornelly, Treasurer, without a LinkedIn link until we have one", () => {
+    it("lists Kdi Dornelly, Treasurer, with her LinkedIn", () => {
         renderWithRouter(<TeamPage />);
         expect(screen.getByRole("img", { name: "Kdi Dornelly" })).toBeInTheDocument();
         expect(screen.getByText("Treasurer")).toBeInTheDocument();
-        expect(screen.queryByRole("link", { name: /Kdi Dornelly's LinkedIn/ })).not.toBeInTheDocument();
+        expect(screen.getByRole("link", { name: "Visit Kdi Dornelly's LinkedIn profile" })).toHaveAttribute("href", "https://www.linkedin.com/in/kdi-dornelly/");
     });
 
 });
