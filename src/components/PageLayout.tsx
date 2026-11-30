@@ -5,6 +5,7 @@ import Footer from './Footer';
 import PixelToaster from './PixelToaster';
 import { recordPageVisit } from '@/lib/badges';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
+import { useSkyParallax } from '@/hooks/useSkyParallax';
 
 /**
  * Shared page shell. Every page uses the pixel theme (src/index.css,
@@ -19,6 +20,7 @@ const PageLayout = ({ children }: { children: ReactNode }) => {
     recordPageVisit(pathname);
   }, [pathname]);
   useRevealOnScroll(pathname);
+  useSkyParallax();
   return (
   <div className="min-h-screen flex flex-col relative theme-pixel">
     {/* Skip link: first thing a keyboard user reaches; visible only on focus. */}
