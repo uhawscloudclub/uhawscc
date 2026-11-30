@@ -578,12 +578,15 @@ html {
 }
 
 /* Pixel sky behind the hero: two tiny PNGs scaled up with hard pixels.
-   Tall art on phones, wide from md up. Static, no animation. */
+   Tall art on phones, wide from md up. The art scrolls a little slower than
+   the page (parallax, --sky-mid from useSkyParallax; 0 for reduced motion).
+   The fill colour matches the art's top row (#1d1550), so the strip the
+   shifted art uncovers at the top is invisible. */
 .theme-pixel .px-sky {
-  background-color: #241a63;
+  background-color: #1d1550;
   background-image: url("./assets/pixel-sky-tall.png");
   background-size: cover;
-  background-position: center bottom;
+  background-position: center calc(100% + var(--sky-mid, 0px));
   background-repeat: no-repeat;
   image-rendering: pixelated;
 }
@@ -597,11 +600,11 @@ html {
    and dither the cropped bottom edge into the page colour (2px checkerboard,
    then solid), the same way the art does. */
 .theme-pixel .px-sky.px-sky-high {
-  background-position: center top;
+  background-position: center var(--sky-mid, 0px);
 }
 @media (min-width: 768px) {
   .theme-pixel .px-sky.px-sky-high {
-    background-position: center 30%;
+    background-position: center calc(30% + var(--sky-mid, 0px));
   }
 }
 .theme-pixel .px-sky.px-sky-high::after {
@@ -973,6 +976,11 @@ html {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* Parallax: stars are the farthest layer, so they lag the page the most. */
+  translate: 0 var(--sky-far, 0px);
+}
+/* Clip the shifted star layer to its sky section. */
+.theme-pixel .px-sky {
   overflow: hidden;
 }
 .theme-pixel .px-star {
@@ -1144,6 +1152,8 @@ html {
     left: 0;
     height: auto;
     opacity: 0.9;
+    /* Closest layer: undo most of the star layer's shift (net --sky-near). */
+    translate: 0 calc(var(--sky-near, 0px) - var(--sky-far, 0px));
   }
   /* Two sizes and speeds, in the band between the nav and the heading. */
   .theme-pixel .px-cloud-a {
