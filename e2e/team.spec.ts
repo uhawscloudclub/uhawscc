@@ -24,7 +24,8 @@ test.describe("Team page (/team)", () => {
         }
     });
 
-    test("faculty advisors are listed below the officers", async ({ page }) => {
+    test("faculty advisors are on the Contact page", async ({ page }) => {
+        await page.goto("/contact");
         await expect(page.getByRole("heading", { name: "Faculty advisors" })).toBeVisible();
     });
 

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import CommunityPage from "@/pages/Community";
 import { JOIN_CHANNELS } from "@/data/joinChannels";
 import { renderWithRouter } from "../test-utils";
-import { TEAM_MEMBERS } from "../fixtures";
 
 // /community replaces /about; the full team is on /team (see Team.test.tsx).
 describe("Community page", () => {
@@ -42,11 +41,11 @@ describe("Community page", () => {
         expect(screen.getByText("AWS Student Builder Groups program")).toBeInTheDocument();
         expect(screen.getByText(/not an Amazon employee organization/i, { selector: "p" })).toBeInTheDocument();
     });
-    it("shows a team teaser with every officer's headshot and a Meet the team button", () => {
+    it("shows a team teaser with a Meet the team button to /team", () => {
         const { container } = renderWithRouter(<CommunityPage />);
-        expect(container.querySelector("#team")).not.toBeNull();
-        const officers = screen.getByRole("list", { name: "Officers" });
-        TEAM_MEMBERS.forEach(({ name }) => expect(within(officers).getByRole("img", { name })).toBeInTheDocument());
-        expect(screen.getByRole("link", { name: /Meet the team/ })).toHaveAttribute("href", "/team");
+        const teaser = container.querySelector("#team") as HTMLElement;
+        expect(teaser).not.toBeNull();
+        expect(within(teaser).getByRole("link", { name: /Meet the team/ })).toHaveAttribute("href", "/team");
+        expect(within(teaser).queryAllByRole("img")).toHaveLength(0);
     });
 });

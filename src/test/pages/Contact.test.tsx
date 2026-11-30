@@ -145,4 +145,24 @@ describe("Contact page", () => {
         fireEvent.click(screen.getByRole("button", { name: /Send message/ }));
         expect(await screen.findByRole("alert")).toHaveTextContent(/sent several messages in the last hour/);
     });
+
+    it("lists both faculty advisors with headshot, email and phone", () => {
+        renderWithRouter(<ContactPage />);
+        expect(screen.getByRole("heading", { name: "Faculty advisors" })).toBeInTheDocument();
+        for (const [name, email, phone] of [
+            ["Dr. Suresh Peddoju", "speddoju@central.uh.edu", "713-743-3898"],
+            ["Dr. José C. Martínez", "jcmartinez34@uh.edu", "713-743-6756"],
+        ]) {
+            expect(screen.getByRole("img", { name })).toBeInTheDocument();
+            expect(screen.getByRole("link", { name: email })).toHaveAttribute("href", `mailto:${email}`);
+            expect(screen.getByRole("link", { name: phone })).toHaveAttribute("href", `tel:+1${phone.replace(/-/g, "")}`);
+        }
+    });
+
+    it("lists Dr. Martínez first, then Dr. Peddoju", () => {
+        renderWithRouter(<ContactPage />);
+        const martinez = screen.getByText("Dr. José C. Martínez");
+        const peddoju = screen.getByText("Dr. Suresh Peddoju");
+        expect(martinez.compareDocumentPosition(peddoju) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
 });

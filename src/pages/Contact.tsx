@@ -7,6 +7,7 @@ import PageLayout from '@/components/PageLayout';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Linkedin, Instagram } from 'lucide-react';
 import PixelIcon from '@/components/PixelIcon';
+import AdvisorList from '@/components/AdvisorList';
 import { EXTERNAL_LINKS } from '@/config/externalLinks';
 import { INTENTS, LIMITS, MESSAGE_PLACEHOLDERS, buildSubject, type IntentId } from '@/lib/contactForm';
 import type { PixelIconName } from '@/components/PixelIcon';
@@ -473,6 +474,17 @@ const ContactPage = () => {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      {/* ── Faculty advisors ── */}
+      <section aria-labelledby="advisors-heading" className="relative border-t border-border py-16">
+        <div className="container mx-auto px-6">
+          <h2 id="advisors-heading" className="text-foreground mb-3">Faculty advisors</h2>
+          <p className="text-base text-muted-foreground max-w-[55ch] mb-8">
+            For questions about the organization itself, you can also reach our faculty advisors.
+          </p>
+          <AdvisorList />
         </div>
       </section>
 
