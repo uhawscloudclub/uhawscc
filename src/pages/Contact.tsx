@@ -4,7 +4,7 @@ import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import PageLayout from '@/components/PageLayout';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Linkedin, Instagram } from 'lucide-react';
 import PixelIcon from '@/components/PixelIcon';
 import { EXTERNAL_LINKS } from '@/config/externalLinks';
@@ -124,7 +124,12 @@ const ContactPage = () => {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [serverError, setServerError] = useState('');
   const [sentTo, setSentTo] = useState('');
-  const [intent, setIntent] = useState<IntentId | ''>('');
+  // ?intent=partner (from "Partner with us") preselects a quest.
+  const [searchParams] = useSearchParams();
+  const [intent, setIntent] = useState<IntentId | ''>(() => {
+    const wanted = searchParams.get('intent');
+    return INTENTS.some((i) => i.id === wanted) ? (wanted as IntentId) : '';
+  });
   const [cfToken, setCfToken] = useState('');
   const honeypotRef = useRef<HTMLInputElement>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);

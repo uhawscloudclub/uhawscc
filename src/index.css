@@ -1259,3 +1259,36 @@ html {
     animation: px-xp-sparkle 0.5s steps(4, jump-end) 0.3s;
   }
 }
+
+/* Partner logo tile: light so any logo reads, pixel-framed, links out. */
+.theme-pixel .px-logo-tile {
+  display: grid;
+  place-items: center;
+  height: 7rem;
+  padding: 1rem 1.25rem;
+  margin: 3px;
+  background: #f6f3ff;
+  box-shadow:
+    0 -3px 0 0 var(--hull-shadow),
+    0 3px 0 0 var(--hull-shadow),
+    -3px 0 0 0 var(--hull-shadow),
+    3px 0 0 0 var(--hull-shadow),
+    0 7px 0 0 rgb(10 6 40 / 0.45);
+}
+.theme-pixel .px-logo-tile img {
+  max-width: 100%;
+  max-height: 4rem;
+  object-fit: contain;
+}
+.theme-pixel .px-logo-tile:focus-visible {
+  outline: 3px solid var(--beacon);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .theme-pixel .px-logo-tile {
+    transition: transform 0.12s steps(2, jump-end);
+  }
+  .theme-pixel .px-logo-tile:hover {
+    transform: translateY(-4px);
+  }
+}

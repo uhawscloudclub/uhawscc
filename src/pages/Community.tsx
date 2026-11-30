@@ -1,6 +1,7 @@
 import PageLayout from '@/components/PageLayout';
 import WaysToJoin from '@/components/WaysToJoin';
 import TeamSection from '@/components/TeamSection';
+import SponsorsPartners from '@/components/SponsorsPartners';
 import SkySparkles from '@/components/SkySparkles';
 import PixelIcon, { type PixelIconName } from '@/components/PixelIcon';
 import { Link } from 'react-router-dom';
@@ -107,6 +108,8 @@ const CommunityPage = () => (
     <WaysToJoin />
 
     <TeamSection />
+
+    <SponsorsPartners />
 
     {/* ── Program note ── */}
     <section className="relative border-t border-border py-12">
