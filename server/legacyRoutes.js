@@ -9,7 +9,6 @@
  */
 export const LEGACY_ROUTES = {
   "/about": "/community",
-  "/team": "/community#team",
   "/learning-paths": "/learn",
   "/resources": "/learn#free-resources",
   // The News page (an embed of an external feed) was removed.

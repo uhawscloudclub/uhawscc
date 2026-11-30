@@ -6,7 +6,6 @@ import { test, expect } from "@playwright/test";
 
 for (const [from, path, heading, sectionHeading] of [
     ["/about", "/community", /Built by students/i, null],
-    ["/team", "/community", /Built by students/i, "The people behind the club"],
     ["/learning-paths", "/learn", /Your path to/i, null],
     ["/resources", "/learn", /Your path to/i, "Free resources"],
     ["/news", "/learn", /Your path to/i, null],

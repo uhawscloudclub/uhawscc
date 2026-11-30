@@ -18,12 +18,13 @@ import { LEGACY_ROUTES, legacyRedirectTarget } from "../server/legacyRoutes.js";
 const Events        = lazyWithReload(() => import("./pages/Events.tsx"));
 const Learn         = lazyWithReload(() => import("./pages/Learn.tsx"));
 const Community     = lazyWithReload(() => import("./pages/Community.tsx"));
+const Team          = lazyWithReload(() => import("./pages/Team.tsx"));
 const Contact       = lazyWithReload(() => import("./pages/Contact.tsx"));
 const NotFound      = lazyWithReload(() => import("./pages/NotFound.tsx"));
 
 const queryClient = new QueryClient();
 
-// Old URLs (/about, /team, /learning-paths, /resources, /news). Express
+// Old URLs (/about, /learning-paths, /resources, /news). Express
 // answers these with a real 301 in production; this covers in-app links, the
 // Vite dev server, and any tab still running a pre-redirect bundle.
 const LegacyRedirect = ({ to }: { to: string }) => {
@@ -45,6 +46,7 @@ const App = () => (
               <Route path="/events" element={<Events />} />
               <Route path="/learn" element={<Learn />} />
               <Route path="/community" element={<Community />} />
+              <Route path="/team" element={<Team />} />
               <Route path="/contact" element={<Contact />} />
               {Object.entries(LEGACY_ROUTES).map(([from, to]) => (
                 <Route key={from} path={from} element={<LegacyRedirect to={to} />} />

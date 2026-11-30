@@ -10,6 +10,7 @@ describe("Footer", () => {
         expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");
         expect(screen.getByRole("link", { name: "Learn" })).toHaveAttribute("href", "/learn");
         expect(screen.getByRole("link", { name: "Community" })).toHaveAttribute("href", "/community");
+        expect(screen.getByRole("link", { name: "Team" })).toHaveAttribute("href", "/team");
         expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
         expect(screen.queryByRole("link", { name: "News" })).not.toBeInTheDocument();
     });
