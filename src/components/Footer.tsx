@@ -7,6 +7,7 @@ const DiscordIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 import { EXTERNAL_LINKS } from '@/config/externalLinks';
+import PixelIcon from '@/components/PixelIcon';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -50,6 +51,10 @@ const Footer = () => {
           <a href={EXTERNAL_LINKS.discord} target="_blank" rel="noopener noreferrer" aria-label="Discord"
             className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-secondary hover:bg-muted/50 transition-colors active:scale-95">
             <DiscordIcon className="w-5 h-5" />
+          </a>
+          <a href={EXTERNAL_LINKS.groupme} target="_blank" rel="noopener noreferrer" aria-label="GroupMe" title="GroupMe"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-muted/50 transition-colors active:scale-95">
+            <PixelIcon name="crew" size={20} />
           </a>
         </div>
       </div>

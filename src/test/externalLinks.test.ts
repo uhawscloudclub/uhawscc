@@ -27,7 +27,7 @@ describe("EXTERNAL_LINKS config", () => {
     });
 
     it("all URL values start with https://", () => {
-        const urlKeys = ["meetup", "discord", "linkedin", "instagram"] as const;
+        const urlKeys = ["meetup", "discord", "groupme", "linkedin", "instagram"] as const;
         urlKeys.forEach((key) => {
             expect(EXTERNAL_LINKS[key]).toMatch(/^https:\/\//);
         });
