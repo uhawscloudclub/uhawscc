@@ -5,6 +5,7 @@ import SectionErrorBoundary from '@/components/SectionErrorBoundary';
 import ProofStrip from '@/components/ProofStrip';
 import NextEvent from '@/components/NextEvent';
 import WaysToJoin from '@/components/WaysToJoin';
+import SponsorsPartners from '@/components/SponsorsPartners';
 import MascotBuddy from '@/components/MascotBuddy';
 import SkySparkles from '@/components/SkySparkles';
 import PixelIcon, { type PixelIconName } from '@/components/PixelIcon';
@@ -147,6 +148,9 @@ const HomePage = () => (
         </ul>
       </div>
     </section>
+
+    {/* ── Sponsors & partners (hidden until there is at least one) ── */}
+    <SponsorsPartners hideWhenEmpty />
 
     {/* ── Ways to join ── */}
     <WaysToJoin />
