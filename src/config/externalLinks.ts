@@ -7,6 +7,7 @@
 export const EXTERNAL_LINKS = {
   meetup: 'https://www.meetup.com/aws-sbg-at-univ-of-houston/',
   discord: 'https://discord.gg/8eABTmM8mT',
+  groupme: 'https://web.groupme.com/join_group/114003991/LIIeJGzc',
   linkedin: 'https://www.linkedin.com/company/aws-student-builder-group-uh',
   instagram: 'https://www.instagram.com/awssbg_uh/',
   emailContact: 'sbguh@cougarnet.uh.edu',

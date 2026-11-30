@@ -37,6 +37,14 @@ describe("Footer", () => {
         expect(instagramLink).toHaveAttribute("rel", "noopener noreferrer");
     });
 
+    it("GroupMe icon link points to the club group chat in a new tab", () => {
+        renderWithRouter(<Footer />);
+        const link = screen.getByRole("link", { name: "GroupMe" });
+        expect(link).toHaveAttribute("href", EXTERNAL_LINKS.groupme);
+        expect(link).toHaveAttribute("target", "_blank");
+        expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    });
+
     it("Discord icon link points to the correct URL with target _blank", () => {
         renderWithRouter(<Footer />);
         const discordLink = screen.getByRole("link", { name: "Discord" });

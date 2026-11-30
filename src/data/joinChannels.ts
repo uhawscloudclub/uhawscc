@@ -7,7 +7,7 @@ import type { PixelIconName } from '@/lib/sprites';
  * whether to check Meetup, Discord, or Instagram for a given thing.
  */
 export interface JoinChannel {
-  id: 'meetup' | 'interest-form' | 'discord' | 'instagram' | 'linkedin' | 'contact';
+  id: 'meetup' | 'interest-form' | 'discord' | 'groupme' | 'instagram' | 'linkedin' | 'contact';
   name: string;
   purpose: string;
   /** Visible link text; starts with a verb. */
@@ -43,6 +43,14 @@ export const JOIN_CHANNELS: readonly JoinChannel[] = [
     purpose: 'Ask questions, find study partners, and chat between events.',
     action: 'Join the Discord',
     href: EXTERNAL_LINKS.discord,
+  },
+  {
+    id: 'groupme',
+    icon: 'crew',
+    name: 'GroupMe',
+    purpose: 'The club group chat on GroupMe, for quick questions and reminders on your phone.',
+    action: 'Join the GroupMe',
+    href: EXTERNAL_LINKS.groupme,
   },
   {
     id: 'instagram',
