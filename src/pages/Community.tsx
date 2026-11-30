@@ -1,14 +1,14 @@
 import PageLayout from '@/components/PageLayout';
 import WaysToJoin from '@/components/WaysToJoin';
-import TeamSection from '@/components/TeamSection';
+import TeamTeaser from '@/components/TeamTeaser';
 import SponsorsPartners from '@/components/SponsorsPartners';
 import SkySparkles from '@/components/SkySparkles';
 import PixelIcon, { type PixelIconName } from '@/components/PixelIcon';
 import { Link } from 'react-router-dom';
 import { flyerFor } from '@/data/eventFlyers';
 
-// Formerly /about (who we are, what we do) and /team (the people). Both old
-// URLs redirect here; /team lands on #team.
+// Formerly /about (who we are, what we do); /about redirects here. The full
+// team lives on /team; this page shows a headshot teaser linking there.
 
 const meetupEvent = (id: string) => `https://www.meetup.com/aws-sbg-at-univ-of-houston/events/${id}/`;
 
@@ -107,7 +107,7 @@ const CommunityPage = () => (
 
     <WaysToJoin />
 
-    <TeamSection />
+    <TeamTeaser />
 
     <SponsorsPartners />
 

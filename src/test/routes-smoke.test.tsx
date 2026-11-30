@@ -7,6 +7,7 @@ import Events from "@/pages/Events";
 import HomePage from "@/pages/Index";
 import Learn from "@/pages/Learn";
 import NotFound from "@/pages/NotFound";
+import Team from "@/pages/Team";
 
 // The home and events routes both fetch /api/events (via ProofStrip and
 // useEvents). Left unstubbed, jsdom falls through to Node's fetch with a
@@ -35,6 +36,7 @@ const renderRoute = (route: string) => {
                     <Route path="/events" element={<Events />} />
                     <Route path="/learn" element={<Learn />} />
                     <Route path="/community" element={<Community />} />
+                    <Route path="/team" element={<Team />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </MemoryRouter>
@@ -51,6 +53,11 @@ describe("route smoke tests", () => {
     it("renders community route", () => {
         renderRoute("/community");
         expect(screen.getByRole("heading", { name: /Built by students/i })).toBeInTheDocument();
+    });
+
+    it("renders team route", () => {
+        renderRoute("/team");
+        expect(screen.getByRole("heading", { level: 1, name: /Meet the team/i })).toBeInTheDocument();
     });
 
     it("renders events route", () => {

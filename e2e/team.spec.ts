@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { TEAM_MEMBERS } from "../src/test/fixtures";
 
-test.describe("Team section on /community", () => {
+test.describe("Team page (/team)", () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto("/community#team");
+        await page.goto("/team");
     });
 
     test("all six team member names are visible", async ({ page }) => {
@@ -24,7 +24,14 @@ test.describe("Team section on /community", () => {
         }
     });
 
-    test("the Ways to join section is visible", async ({ page }) => {
-        await expect(page.getByRole("heading", { name: "Ways to join" })).toBeVisible();
+    test("faculty advisors are on the Contact page", async ({ page }) => {
+        await page.goto("/contact");
+        await expect(page.getByRole("heading", { name: "Faculty advisors" })).toBeVisible();
+    });
+
+    test("/community links here with Meet the team", async ({ page }) => {
+        await page.goto("/community");
+        await page.getByRole("link", { name: /Meet the team/ }).click();
+        await expect(page).toHaveURL(/\/team$/);
     });
 });

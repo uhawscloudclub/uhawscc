@@ -8,6 +8,7 @@ const routes: [name: string, path: string, heading: RegExp][] = [
   ["Events", "/events", /Upcoming/i],
   ["Learn", "/learn", /certification/i],
   ["Community", "/community", /Built by students/i],
+  ["Team", "/team", /Meet the team/i],
   ["Contact", "/contact", /hear from/i],
   // Old URLs redirect client-side here (vite preview has no Express).
   ["Old /about (redirect)", "/about", /Built by students/i],

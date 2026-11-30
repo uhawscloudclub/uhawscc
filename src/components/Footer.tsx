@@ -28,6 +28,7 @@ const Footer = () => {
             { label: 'Events', to: '/events' },
             { label: 'Learn', to: '/learn' },
             { label: 'Community', to: '/community' },
+            { label: 'Team', to: '/team' },
             { label: 'Contact', to: '/contact' },
           ].map((l) => (
             <Link key={l.to} to={l.to} className="text-sm text-muted-foreground hover:text-foreground transition-colors">

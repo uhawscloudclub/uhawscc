@@ -14,7 +14,6 @@ describe("legacyRedirectTarget", () => {
     it("maps every old page to a page that exists", () => {
         expect(LEGACY_ROUTES).toEqual({
             "/about": "/community",
-            "/team": "/community#team",
             "/learning-paths": "/learn",
             "/resources": "/learn#free-resources",
             "/news": "/learn",
@@ -37,7 +36,6 @@ describe("old URLs in the app", () => {
 
     const cases: [string, string, RegExp][] = [
         ["/about", "/community", /Built by students/i],
-        ["/team?ref=old", "/community", /Built by students/i],
         ["/learning-paths", "/learn", /Your path to/i],
         ["/resources", "/learn", /Your path to/i],
         ["/news", "/learn", /Your path to/i],
@@ -52,11 +50,18 @@ describe("old URLs in the app", () => {
         });
     }
 
-    it("keeps the query string and fragment (/team?ref=old → /community?ref=old#team)", async () => {
-        window.history.pushState({}, "", "/team?ref=old");
+    it("keeps the query string and fragment (/resources?ref=old → /learn?ref=old#free-resources)", async () => {
+        window.history.pushState({}, "", "/resources?ref=old");
         render(<App />);
-        await screen.findByRole("heading", { level: 1, name: /Built by students/i });
+        await screen.findByRole("heading", { level: 1, name: /Your path to/i });
         expect(window.location.search).toBe("?ref=old");
-        expect(window.location.hash).toBe("#team");
+        expect(window.location.hash).toBe("#free-resources");
+    });
+
+    it("/team is a real page again, not a redirect", async () => {
+        window.history.pushState({}, "", "/team");
+        render(<App />);
+        expect(await screen.findByRole("heading", { level: 1, name: /Meet the team/i })).toBeInTheDocument();
+        expect(window.location.pathname).toBe("/team");
     });
 });
