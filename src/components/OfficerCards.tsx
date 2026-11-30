@@ -29,16 +29,18 @@ const OfficerCard = ({ member, lazy, onFlip }: { member: Officer; lazy: boolean;
             <div className="min-w-0">
               <p className="font-bold text-foreground leading-snug">{member.name}</p>
               <p className="text-sm text-muted-foreground mt-0.5 leading-snug">{member.role}</p>
-              <a
-                href={member.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit ${member.name}'s LinkedIn profile`}
-                className="px-link text-sm"
-              >
-                LinkedIn
-                <PixelIcon name="external" size={12} />
-              </a>
+              {member.linkedinUrl && (
+                <a
+                  href={member.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${member.name}'s LinkedIn profile`}
+                  className="px-link text-sm"
+                >
+                  LinkedIn
+                  <PixelIcon name="external" size={12} />
+                </a>
+              )}
             </div>
           </div>
         ) : (

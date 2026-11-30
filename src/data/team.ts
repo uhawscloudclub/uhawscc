@@ -11,12 +11,14 @@ import quincyHeadshot from '@/images/quincy-britton-headshot.jpeg';
 import ananyaHeadshot from '@/images/ananya.jpg';
 import charlesHeadshot from '@/images/charles-headshot.jpg';
 import abdulHeadshot from '@/images/abdul-ayinde-alao-headshot.jpg';
+import kdiHeadshot from '@/images/kdi-dornelly-headshot.jpg';
 
 export interface Officer {
   name: string;
   role: string;
   image: string;
-  linkedinUrl: string;
+  /** Their LinkedIn, when we have it; the card hides the link otherwise. */
+  linkedinUrl?: string;
   /** What they do for the club, one sentence. */
   does: string;
   /** Off the clock, from their own officer bio. */
@@ -37,26 +39,37 @@ export const OFFICERS: readonly Officer[] = [
     name: 'Hiab Negash', role: 'Director of Marketing & Outreach', image: hiabHeadshot, linkedinUrl: 'https://www.linkedin.com/in/hiab-negash/',
     does: 'Runs marketing and outreach for the club.',
     offTheClock: 'Loves comedy movies and will do any physical activity there is. Just a chill guy.',
+    favoriteService: 'SQS and Lambda',
   },
   {
     name: 'Quincy Britton', role: 'Director of Events', image: quincyHeadshot, linkedinUrl: 'https://www.linkedin.com/in/quincy-britton-a35508317/',
     does: 'Handles events and logistics, making sure every event comes together the way it was planned.',
     offTheClock: 'Soccer, basketball, the gym, trying something new in the kitchen, and every MCU drop.',
+    favoriteService: 'EC2',
   },
   {
     name: 'Ananya Shekhawat', role: 'Director of Operations', image: ananyaHeadshot, linkedinUrl: 'https://www.linkedin.com/in/-ananya-shekhawat/',
     does: 'Keeps everything organized behind the scenes so events and operations run smoothly.',
     offTheClock: 'Reading, watching movies, planning the next road trip, finding new cafes, music, and time outdoors.',
+    favoriteService: 'S3',
   },
   {
     name: 'Charles Ezeribe', role: 'Director of Technical Education', image: charlesHeadshot, linkedinUrl: 'https://www.linkedin.com/in/charles-ezeribe/',
     does: 'Builds the workshops and certification content that help members get AWS certified.',
     offTheClock: 'At the gym, on a hike, or learning Japanese to finally watch anime without subtitles.',
+    favoriteService: 'Lambda and CloudFormation',
   },
   {
     name: 'Abdul Ayinde Alao', role: 'Director of Content & Media', image: abdulHeadshot, linkedinUrl: 'https://www.linkedin.com/in/abdul-azeez-ayinde/',
     does: 'Creates the club’s content, documents events, and supports marketing.',
     offTheClock: 'Arts and crafts, watching anime, and indulging in sports a bunch.',
+    favoriteService: 'RDS and NAT Gateways',
+  },
+  {
+    name: 'Kdi Dornelly', role: 'Treasurer', image: kdiHeadshot, linkedinUrl: 'https://www.linkedin.com/in/kdi-dornelly/',
+    does: 'Manages the club’s finances, keeping the budget and spending on track.',
+    offTheClock: 'Trying new things, traveling, and most of all, the beach.',
+    favoriteService: 'Bedrock',
   },
 ];
 
