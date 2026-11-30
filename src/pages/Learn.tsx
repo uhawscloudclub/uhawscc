@@ -476,6 +476,19 @@ export default function Learn() {
     // Level-up toast and badges, only for changes the visitor makes (not for
     // progress loaded from storage): userActedRef flips on the first toggle.
     const prevLevelsRef = useRef(0);
+
+    // XP bar: the block a check just filled gets a fill + sparkle animation.
+    // Only for the visitor's own checks (not progress loaded from storage).
+    const [newBlock, setNewBlock] = useState<number | null>(null);
+    const prevCountRef = useRef(0);
+    useEffect(() => {
+        const prev = prevCountRef.current;
+        prevCountRef.current = checked.length;
+        if (!userActedRef.current || checked.length <= prev) return;
+        setNewBlock(checked.length - 1);
+        const id = window.setTimeout(() => setNewBlock(null), 900);
+        return () => window.clearTimeout(id);
+    }, [checked.length]);
     useEffect(() => {
         if (!userActedRef.current) {
             prevLevelsRef.current = levelsDone;
@@ -555,7 +568,10 @@ export default function Learn() {
                             aria-valuenow={progressPct}
                         >
                             {CCP_RESOURCES.map((r, i) => (
-                                <span key={r.id} className={i < checked.length ? 'is-on' : ''} />
+                                <span
+                                    key={r.id}
+                                    className={`${i < checked.length ? 'is-on' : ''} ${i === newBlock ? 'is-new' : ''}`}
+                                />
                             ))}
                         </div>
                         {isComplete && (

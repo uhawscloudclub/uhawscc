@@ -7,6 +7,30 @@ import { PAST_EVENTS, formatEventDay } from '@/data/pastEvents';
 import PixelIcon from '@/components/PixelIcon';
 import { buildIcs, countdownLabel, icsFileName, type CalendarEvent } from '@/lib/eventCalendar';
 
+/**
+ * The countdown chip as a split-flap board: each digit (or the whole word,
+ * for "Today"/"Tomorrow") sits on its own flap that flips into place when
+ * the panel appears. The chip's text stays plain for screen readers.
+ */
+function FlipCountdown({ label }: { label: string }) {
+  const m = /^In (\d+) days$/.exec(label);
+  return (
+    <p className="px-chip px-countdown mb-2" data-testid="event-countdown">
+      {m ? (
+        <>
+          In{' '}
+          {[...m[1]].map((d, i) => (
+            <span key={i} className="px-flap" style={{ animationDelay: `${i * 120}ms` }}>{d}</span>
+          ))}{' '}
+          days
+        </>
+      ) : (
+        <span className="px-flap px-flap-word">{label}</span>
+      )}
+    </p>
+  );
+}
+
 /** Save an all-day .ics for the event; the visitor's calendar app opens it. */
 function downloadIcs(event: CalendarEvent) {
   const ics = buildIcs(event);
@@ -59,7 +83,7 @@ const NextEvent = () => {
             <EventDateTile rawDate={next.rawDate} />
             <div>
               {countdown && (
-                <p className="px-chip px-countdown mb-2" data-testid="event-countdown">{countdown}</p>
+                <FlipCountdown label={countdown} />
               )}
               <p className="font-bold text-lg text-foreground leading-snug">{next.title}</p>
               <p className="text-sm text-muted-foreground mt-1">{next.date}</p>

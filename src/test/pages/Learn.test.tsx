@@ -222,4 +222,12 @@ describe("Learn page (Cloud Practitioner path + free resources)", () => {
         cards.forEach((card) => expect(card.querySelector(".px-tile svg")).not.toBeNull());
         expect(screen.queryByText(/Free Exam Vouchers/)).not.toBeInTheDocument();
     });
+
+    it("marks the XP block a check just filled, for the fill + sparkle", () => {
+        renderWithRouter(<LearningPathsPage />);
+        const bar = screen.getByRole("progressbar", { name: "Learning path completion" });
+        expect(bar.querySelector(".is-new")).toBeNull();
+        fireEvent.click(screen.getByRole("checkbox", { name: /Builder Center account/ }));
+        expect(bar.querySelectorAll("span")[0]).toHaveClass("is-on", "is-new");
+    });
 });

@@ -1193,3 +1193,69 @@ html {
     animation-delay: -0.8s;
   }
 }
+
+/* Split-flap digits in the countdown chip: dark tiles with a hinge line. */
+.theme-pixel .px-flap {
+  display: inline-block;
+  min-width: 1.1em;
+  margin: 0 1px;
+  padding: 0 0.2em;
+  text-align: center;
+  color: var(--beacon);
+  background:
+    linear-gradient(transparent calc(50% - 1px), rgb(0 0 0 / 0.55) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    var(--beacon-ink);
+}
+.theme-pixel .px-flap.px-flap-word {
+  min-width: 0;
+  margin: 0;
+  color: var(--beacon-ink);
+  background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The flap falls from the top hinge into place, in four frames. */
+  @keyframes px-flap {
+    0% { transform: perspective(120px) rotateX(-90deg); }
+    50% { transform: perspective(120px) rotateX(-45deg); }
+    100% { transform: none; }
+  }
+  .theme-pixel .px-flap {
+    transform-origin: 50% 50%;
+    animation: px-flap 0.36s steps(4, jump-end) both;
+  }
+
+  /* XP bar: the block just earned fills left to right, then sparkles. */
+  .theme-pixel .px-xp span {
+    position: relative;
+  }
+  @keyframes px-xp-fill {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  .theme-pixel .px-xp span.is-new {
+    animation: px-xp-fill 0.3s steps(4, jump-end);
+  }
+  @keyframes px-xp-sparkle {
+    0% { opacity: 0; transform: scale(0.4); }
+    40% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.4); }
+  }
+  .theme-pixel .px-xp span.is-new::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    pointer-events: none;
+    /* A four-point pixel star: cross of 2px bars plus a bright centre. */
+    background:
+      linear-gradient(#fff, #fff) center / 4px 4px no-repeat,
+      linear-gradient(#fff8d6, #fff8d6) center / 2px 100% no-repeat,
+      linear-gradient(#fff8d6, #fff8d6) center / 100% 2px no-repeat;
+    opacity: 0;
+    animation: px-xp-sparkle 0.5s steps(4, jump-end) 0.3s;
+  }
+}

@@ -50,6 +50,8 @@ describe("NextEvent (homepage)", () => {
         expect(screen.getByRole("link", { name: /All events/i })).toHaveAttribute("href", "/events");
         expect(screen.queryByText("Later Event")).not.toBeInTheDocument();
         expect(screen.getByTestId("event-countdown")).toHaveTextContent("In 7 days");
+        // Split-flap board: the number sits on its own flap.
+        expect(screen.getByTestId("event-countdown").querySelector(".px-flap")).toHaveTextContent("7");
         expect(screen.getByRole("button", { name: "Add Intro to Lambda to your calendar" })).toBeInTheDocument();
     });
 
