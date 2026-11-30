@@ -36,11 +36,27 @@ describe("Team page", () => {
         expect(screen.getByRole("link", { name: "Visit Perry Takyi's LinkedIn profile" })).toBeInTheDocument();
     });
 
-    it("hides the favorite-service row when an officer has not shared one", () => {
+    it("shows each officer's favorite AWS service on the back of their card", () => {
         renderWithRouter(<TeamPage />);
-        fireEvent.click(screen.getByRole("button", { name: "Hiab's player stats" }));
-        expect(screen.getByText(/comedy movies/)).toBeInTheDocument();
-        expect(screen.queryByText("Favorite AWS service")).not.toBeInTheDocument();
+        for (const [first, service] of [
+            ["Hiab", "SQS and Lambda"],
+            ["Quincy", "EC2"],
+            ["Ananya", "S3"],
+            ["Charles", "Lambda and CloudFormation"],
+            ["Abdul", "RDS and NAT Gateways"],
+            ["Kdi", "Bedrock"],
+        ]) {
+            fireEvent.click(screen.getByRole("button", { name: `${first}'s player stats` }));
+            expect(screen.getByText(service)).toBeInTheDocument();
+            fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+        }
+    });
+
+    it("lists Kdi Dornelly, Treasurer, without a LinkedIn link until we have one", () => {
+        renderWithRouter(<TeamPage />);
+        expect(screen.getByRole("img", { name: "Kdi Dornelly" })).toBeInTheDocument();
+        expect(screen.getByText("Treasurer")).toBeInTheDocument();
+        expect(screen.queryByRole("link", { name: /Kdi Dornelly's LinkedIn/ })).not.toBeInTheDocument();
     });
 
 });
